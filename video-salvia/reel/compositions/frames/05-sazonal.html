@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>05 · Sazonal Chef: a prescrição vira prato</title></head>
+<body>
+<template>
+  <link rel="stylesheet" href="assets/salvia.css">
+  <style>
+    #root, #root * { box-sizing: border-box; }
+    #root { position: absolute; inset: 0; overflow: hidden; -webkit-font-smoothing: antialiased; }
+    .f05-txt { position: absolute; inset: 0; }
+    .f05-chip { left: 110px; top: 90px; }
+    .f05-titulo { position: absolute; left: 110px; top: 225px; width: 1300px; font-size: 104px; color: var(--ink); white-space: nowrap; }
+    .f05-sub { position: absolute; left: 112px; top: 360px; width: 1100px; }
+    .f05-trilho { position: absolute; left: 0; top: 480px; height: 540px; width: 6000px; }
+    .f05-rc { position: absolute; top: 0; width: 400px; height: 530px; border-radius: 30px; background: #fff; overflow: hidden; box-shadow: var(--sombra); }
+    .f05-rc img { display: block; width: 400px; height: 300px; object-fit: cover; }
+    .f05-rc .tag { position: absolute; left: 18px; top: 18px; height: 44px; padding: 0 18px; border-radius: 999px; background: rgba(255,255,255,.92); color: var(--ink);
+      font: 600 22px/44px var(--sans); }
+    .f05-rc .nome { padding: 22px 26px 0; font: 600 31px/1.18 var(--sans); color: var(--text); height: 104px; letter-spacing: -.01em; }
+    .f05-rc .ok { position: absolute; left: 26px; bottom: 26px; height: 48px; padding: 0 18px; border-radius: 999px; background: var(--sage-soft); color: var(--accent-2);
+      font: 600 23px/48px var(--sans); white-space: nowrap; }
+    .f05-phone { position: absolute; left: 765px; top: 140px; width: 390px; height: 800px; border-radius: 56px; }
+    .f05-phone img { display: block; width: 100%; height: 100%; }
+    .f05-lbl { position: absolute; left: 790px; top: 470px; height: 76px; padding: 0 30px 0 18px; border-radius: 999px; background: var(--ink); color: #fff;
+      display: flex; align-items: center; gap: 14px; font: 600 28px/1 var(--sans); white-space: nowrap; box-shadow: 0 24px 50px -16px rgba(22,39,29,.6); }
+    .f05-lbl i { width: 42px; height: 42px; border-radius: 50%; background: var(--gold-2); color: var(--ink); display: grid; place-items: center; font-style: normal; font-size: 24px; }
+  </style>
+  <div id="root" data-composition-id="f05-sazonal" data-width="1920" data-height="1080">
+    <div class="f05-txt" id="f05-txt">
+      <div class="s-chip f05-chip" id="f05-chip"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.9A4 4 0 1 1 8.3 6a5 5 0 0 1 7.4 0A4 4 0 1 1 18 13.9V20H6zM6 17h12"/></svg></span>Sazonal Chef</div>
+      <div class="f05-titulo s-titulo" id="f05-titulo">A prescrição vira <em>prato</em>.</div>
+      <div class="f05-sub s-sub" id="f05-sub">Receitas que cabem na refeição, sempre com a proteína do plano.</div>
+    </div>
+    <div class="f05-trilho" id="f05-trilho">
+      <div class="f05-rc" style="left:0"><img src="assets/img/r7.jpg" alt=""><span class="tag">Almoço</span><div class="nome">Frango ao limão com arroz e brócolis</div><span class="ok">✓ dentro das suas regras</span></div>
+      <div class="f05-rc" style="left:436px"><img src="assets/img/r1.jpg" alt=""><span class="tag">Café da manhã</span><div class="nome">Panqueca de banana e aveia</div><span class="ok">✓ dentro das suas regras</span></div>
+      <div class="f05-rc" style="left:872px"><img src="assets/img/r12.jpg" alt=""><span class="tag">Jantar</span><div class="nome">Salmão com quinoa e legumes</div><span class="ok">✓ dentro das suas regras</span></div>
+      <div class="f05-rc" style="left:1308px"><img src="assets/img/r3.jpg" alt=""><span class="tag">Lanche</span><div class="nome">Crepioca de cottage e tomate</div><span class="ok">✓ dentro das suas regras</span></div>
+      <div class="f05-rc" style="left:1744px"><img src="assets/img/r9.jpg" alt=""><span class="tag">Jantar</span><div class="nome">Tilápia assada com purê de abóbora</div><span class="ok">✓ dentro das suas regras</span></div>
+      <div class="f05-rc" style="left:2180px"><img src="assets/img/r10.jpg" alt=""><span class="tag">Almoço</span><div class="nome">Bowl mexicano de feijão e frango</div><span class="ok">✓ dentro das suas regras</span></div>
+      <div class="f05-rc" style="left:2616px"><img src="assets/img/r6.jpg" alt=""><span class="tag">Lanche</span><div class="nome">Iogurte proteico com granola e kiwi</div><span class="ok">✓ dentro das suas regras</span></div>
+      <div class="f05-rc" style="left:3052px"><img src="assets/img/r8.jpg" alt=""><span class="tag">Almoço</span><div class="nome">Escondidinho de batata-doce com patinho</div><span class="ok">✓ dentro das suas regras</span></div>
+      <div class="f05-rc" style="left:3488px"><img src="assets/img/r5.jpg" alt=""><span class="tag">Lanche</span><div class="nome">Tapioca de frango desfiado</div><span class="ok">✓ dentro das suas regras</span></div>
+      <div class="f05-rc" style="left:3924px"><img src="assets/img/r2.jpg" alt=""><span class="tag">Café da manhã</span><div class="nome">Overnight oats de morango</div><span class="ok">✓ dentro das suas regras</span></div>
+    </div>
+    <div class="f05-lbl" id="f05-lbl" data-layout-allow-overlap><i>✓</i>Lista de compras da semana, pronta</div>
+    <div class="f05-phone" id="f05-phone"><img src="assets/img/phone-compras.png" alt=""></div>
+  </div>
+  <script>
+    (function () {
+      var q = 1 / 30, D = 6.1, S = 20, P = 436;
+      var G = function (t) { return +(t - S).toFixed(4); };
+      var tl = gsap.timeline({ paused: true });
+      gsap.set("#f05-txt", { y: 900 });
+      gsap.set("#f05-chip", { clipPath: "inset(0px 330px 0px 0px round 999px)" });
+      gsap.set("#f05-sub", { opacity: 0, y: 24 });
+      gsap.set("#f05-trilho", { x: 2100 });
+      gsap.set("#f05-phone", { x: 615, y: 1100, rotation: 8 });
+      gsap.set("#f05-lbl", { opacity: 0, x: 60 });
+
+      /* entra de baixo (mesmo vetor do chicote para cima) */
+      tl.to("#f05-txt", { y: 0, duration: 14 * q, ease: "expo.out" }, 0);
+      tl.to("#f05-chip", { clipPath: "inset(0px 0px 0px 0px round 999px)", duration: 9 * q, ease: "power3.out" }, G(20.3));
+      tl.set("#f05-chip", { className: "s-chip f05-chip on" }, G(20.5));
+      tl.to("#f05-sub", { opacity: 1, y: 0, duration: 10 * q, ease: "expo.out" }, G(20.5));
+      /* trilho de receitas: entra e anda um card por tempo (21,5 → 23,5), com durações variadas */
+      tl.to("#f05-trilho", { x: 110, duration: 16 * q, ease: "expo.out" }, G(20.75));
+      var passos = [[21.5, 1], [22.0, 2], [22.25, 3], [22.5, 4], [23.0, 6]];
+      passos.forEach(function (p) {
+        tl.to("#f05-trilho", { x: 110 - p[1] * P, duration: 7 * q, ease: "power3.inOut" }, G(p[0]) - 3 * q);
+      });
+      /* a lista de compras sobe no app (24,0) */
+      tl.to("#f05-phone", { y: 0, rotation: 0, duration: 15 * q, ease: "expo.out" }, G(24.0) - 4 * q);
+      tl.to("#f05-trilho", { opacity: .35, filter: "blur(3px)", duration: 12 * q, ease: "power2.out" }, G(24.0));
+      tl.to("#f05-lbl", { opacity: 1, x: 0, duration: 10 * q, ease: "expo.out" }, G(24.5));
+      tl.to("#f05-trilho", { x: 110 - 6.3 * P, duration: 1.6, ease: "none" }, G(24.0));
+      /* troca de mundo: tudo sai, o celular vai para o centro (26,00) */
+      tl.to(["#f05-txt", "#f05-trilho", "#f05-lbl"], { opacity: 0, y: 60, filter: "blur(10px)", duration: 8 * q, ease: "power3.in" }, G(26.0) - 9 * q);
+      tl.to("#f05-phone", { x: 0, duration: 12 * q, ease: "power3.inOut" }, G(26.0) - 12 * q);
+      tl.to({}, { duration: D }, 0);
+      window.__timelines["f05-sazonal"] = tl;
+    })();
+  </script>
+</template>
+</body></html>

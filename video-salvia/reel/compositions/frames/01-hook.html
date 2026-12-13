@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>01 · Mais um software de nutricionista?</title></head>
+<body>
+<template>
+  <link rel="stylesheet" href="assets/salvia.css">
+  <style>
+    #root, #root * { box-sizing: border-box; }
+    #root { position: absolute; inset: 0; overflow: hidden; -webkit-font-smoothing: antialiased; }
+    .f01-cab { position: absolute; top: 74px; color: rgba(238,243,236,.55); }
+    .f01-cab.e { left: 110px; } .f01-cab.d { right: 110px; }
+    .f01-cam { position: absolute; inset: 0; transform-origin: 960px 400px; }
+    .f01-l1 { position: absolute; left: 0; top: 280px; width: 1920px; height: 240px; display: flex; justify-content: center; align-items: center; gap: 52px;
+      font-size: 220px; color: #eef3ec; }
+    .f01-l2 { position: absolute; left: 0; top: 560px; width: 1920px; display: flex; justify-content: center; gap: 34px; font-size: 118px; color: rgba(238,243,236,.92); }
+    .f01-w { display: inline-block; }
+    .f01-dev { position: absolute; left: 470px; top: 268px; width: 980px; height: 264px; border-radius: 999px; border: 4px solid var(--gold-2);
+      background: rgba(207,168,101,.10); box-shadow: 0 0 60px rgba(207,168,101,.35), inset 0 0 40px rgba(207,168,101,.12); }
+    .f01-q { position: absolute; left: 1398px; top: 236px; width: 86px; height: 86px; border-radius: 50%; background: var(--gold-2); color: var(--ink);
+      display: grid; place-items: center; font: 700 52px/1 var(--sans); }
+    .f01-risco { position: absolute; top: 398px; height: 6px; width: 520px; border-radius: 3px; background: var(--gold-2); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="f01-hook" data-width="1920" data-height="1080">
+    <div class="f01-cab e s-rotulo" id="f01-cab-e">Sálvia · apresentação aos sócios</div>
+    <div class="f01-cab d s-rotulo" id="f01-cab-d">Dez · 2026</div>
+    <div class="f01-cam" id="f01-cam">
+      <div class="f01-dev" id="f01-dev" data-layout-allow-overlap></div>
+      <div class="f01-l1 s-titulo"><span class="f01-w" id="f01-w1">Mais</span><span class="f01-w" id="f01-w2">um</span></div>
+      <div class="f01-l2 s-titulo"><span class="f01-w" id="f01-w3">software</span><span class="f01-w" id="f01-w4">de</span><span class="f01-w" id="f01-w5">nutricionista?</span></div>
+      <div class="f01-q" id="f01-q" data-layout-allow-overlap>?</div>
+    </div>
+    <div class="f01-risco" id="f01-r1" style="left:300px"></div>
+    <div class="f01-risco" id="f01-r2" style="left:1100px"></div>
+  </div>
+  <script>
+    (function () {
+      var q = 1 / 30, D = 4.1;
+      var tl = gsap.timeline({ paused: true });
+      var W = ["#f01-w1", "#f01-w2", "#f01-w3", "#f01-w4", "#f01-w5"];
+      gsap.set(W, { opacity: 0, y: 60, filter: "blur(14px)" });
+      gsap.set(["#f01-cab-e", "#f01-cab-d"], { opacity: 0, y: -14 });
+      gsap.set("#f01-dev", { clipPath: "inset(0% 50% 0% 50% round 999px)", rotation: -2 });
+      gsap.set("#f01-q", { scale: 0 });
+
+      tl.to(["#f01-cab-e", "#f01-cab-d"], { opacity: 1, y: 0, duration: 14 * q, ease: "power3.out" }, 0.1);
+      /* palavras nas semínimas: 0,5 · 1,0 · 1,5 · 2,0 · 2,5 */
+      W.forEach(function (w, i) {
+        tl.to(w, { opacity: 1, y: 0, filter: "blur(0px)", duration: 9 * q, ease: "expo.out" }, 0.5 + i * 0.5 - 2 * q);
+      });
+      /* o dispositivo de título (pílula dourada) abraça "Mais um" no tempo 3,0 */
+      tl.to("#f01-dev", { clipPath: "inset(0% 0% 0% 0% round 999px)", duration: 9 * q, ease: "power3.out" }, 3.0 - q);
+      tl.to("#f01-q", { scale: 1, duration: 8 * q, ease: "back.out(2.2)" }, 3.0 + 3 * q);
+      /* deriva viva na segura */
+      tl.to("#f01-cam", { scale: 1.03, duration: 2.6, ease: "none" }, 0.6);
+      /* T1 zoom-through em 4,00: antecipação → rajada → some */
+      tl.to("#f01-cam", { scale: 1.16, duration: 11 * q, ease: "power2.in" }, 4.0 - 15 * q);
+      tl.to("#f01-cam", { scale: 8, rotationX: 12, rotationZ: -3, transformPerspective: 1200, filter: "blur(16px)", duration: 4 * q, ease: "power4.in" }, 4.0 - 4 * q);
+      tl.to("#f01-cam", { opacity: 0, duration: 2 * q, ease: "none" }, 4.0 - 2 * q);
+      tl.to(["#f01-cab-e", "#f01-cab-d"], { opacity: 0, duration: 4 * q }, 4.0 - 6 * q);
+      tl.fromTo("#f01-r1", { scaleX: .2, opacity: 0 }, { scaleX: 5, x: -1100, opacity: 1, duration: 4 * q, ease: "power3.in" }, 4.0 - 4 * q);
+      tl.fromTo("#f01-r2", { scaleX: .2, opacity: 0 }, { scaleX: 5, x: 1100, opacity: 1, duration: 4 * q, ease: "power3.in" }, 4.0 - 4 * q);
+      tl.to(["#f01-r1", "#f01-r2"], { opacity: 0, duration: 2 * q }, 4.0);
+      tl.to({}, { duration: D }, 0);
+      window.__timelines["f01-hook"] = tl;
+    })();
+  </script>
+</template>
+</body></html>

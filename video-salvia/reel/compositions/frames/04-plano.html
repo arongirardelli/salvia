@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>04 · Plano que fecha a conta</title></head>
+<body>
+<template>
+  <link rel="stylesheet" href="assets/salvia.css">
+  <style>
+    #root, #root * { box-sizing: border-box; }
+    #root { position: absolute; inset: 0; overflow: hidden; -webkit-font-smoothing: antialiased; }
+    .f04-tudo { position: absolute; inset: 0; }
+    .f04-chip { left: 110px; top: 150px; }
+    .f04-titulo { position: absolute; left: 110px; top: 300px; width: 660px; font-size: 92px; color: var(--ink); }
+    .f04-sub { position: absolute; left: 112px; top: 650px; width: 620px; }
+    /* pílula de totais (o átomo real do editor, ampliado ~3×) */
+    .f04-pill { position: absolute; left: 820px; top: 150px; display: flex; gap: 8px; padding: 14px; border-radius: 52px; background: rgba(255,255,255,.88);
+      border: 1.5px solid rgba(76,125,83,.18); box-shadow: 0 40px 80px -36px rgba(31,52,39,.45); }
+    .f04-k { position: relative; width: 400px; height: 170px; border-radius: 40px; padding: 22px 34px; color: #fff; overflow: hidden; }
+    .f04-kbg { position: absolute; inset: 0; background: var(--accent-2); }
+    .f04-kbg.off { background: #9a6a12; }
+    .f04-num { position: relative; display: flex; font-variant-numeric: tabular-nums; font: 700 84px/1 var(--sans); letter-spacing: -.02em; height: 84px; overflow: hidden; }
+    .f04-col { display: block; height: 84px; overflow: hidden; }
+    .f04-strip { display: block; }
+    .f04-strip span { display: block; height: 84px; }
+    .f04-ksub { position: relative; height: 34px; margin-top: 12px; font: 600 30px/34px var(--sans); color: rgba(255,255,255,.82); }
+    .f04-ksub span { position: absolute; left: 0; top: 0; white-space: nowrap; }
+    .f04-m { position: relative; width: 250px; height: 170px; border-radius: 40px; padding: 26px 30px; }
+    .f04-mbg { position: absolute; inset: 0; border-radius: 40px; background: var(--amber-soft, #f8edd3); }
+    .f04-mv { position: relative; height: 60px; font: 700 56px/60px var(--sans); color: var(--text); display: flex; align-items: center; gap: 14px; }
+    .f04-mv i { width: 20px; height: 20px; border-radius: 50%; display: inline-block; }
+    .f04-ms { position: relative; height: 36px; margin-top: 14px; font: 600 30px/36px var(--sans); color: var(--muted); }
+    .f04-sw { position: absolute; left: 0; top: 0; white-space: nowrap; }
+    .f04-btn { position: absolute; left: 820px; top: 380px; height: 92px; padding: 0 40px 0 30px; border-radius: 999px; background: #fff; border: 2px solid var(--line);
+      display: flex; align-items: center; gap: 16px; font: 600 38px/1 var(--sans); color: var(--ink); box-shadow: 0 20px 40px -24px rgba(31,52,39,.5); }
+    .f04-btn svg { width: 40px; height: 40px; color: var(--accent); }
+    .f04-ring { position: absolute; left: 820px; top: 380px; width: 372px; height: 92px; border-radius: 999px; border: 4px solid var(--gold-2); opacity: 0; }
+    .f04-cursor { position: absolute; left: 0; top: 0; width: 54px; height: 54px; }
+    .f04-c1 { left: 1230px; top: 380px; width: 527px; height: 679px; }
+    .f04-c2 { left: 820px; top: 520px; width: 386px; height: 382px; }
+  </style>
+  <div id="root" data-composition-id="f04-plano" data-width="1920" data-height="1080">
+    <div class="f04-tudo" id="f04-tudo">
+      <div class="s-chip f04-chip" id="f04-chip"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 4-3 7h3v11"/></svg></span>Plano alimentar</div>
+      <div class="f04-titulo s-titulo" id="f04-titulo">A dieta fecha a <em>conta</em> sozinha.</div>
+      <div class="f04-sub s-sub" id="f04-sub">Um toque e as porções batem a meta, dentro das margens que você definiu.</div>
+
+      <div class="s-card f04-c1" id="f04-c1"><img src="assets/img/qualidade.png" alt=""></div>
+      <div class="s-card f04-c2" id="f04-c2"><img src="assets/img/total-dia.png" alt="" style="object-fit:cover;object-position:top"></div>
+
+      <div class="f04-pill" id="f04-pill">
+        <div class="f04-k">
+          <div class="f04-kbg off"></div><div class="f04-kbg" id="f04-kbg-ok"></div>
+          <div class="f04-num">
+            <span class="f04-col"><span class="f04-strip"><span>1</span></span></span><span>.</span>
+            <span class="f04-col"><span class="f04-strip" id="f04-d1"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+            <span class="f04-col"><span class="f04-strip" id="f04-d2"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+            <span class="f04-col"><span class="f04-strip" id="f04-d3"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+          </div>
+          <div class="f04-ksub"><span id="f04-ka">kcal · 73% da meta</span><span id="f04-kb" style="opacity:0">kcal · 100% da meta</span></div>
+        </div>
+        <div class="f04-m"><div class="f04-mbg" id="f04-b1"></div><div class="f04-mv"><i style="background:var(--accent)"></i><span>P</span></div><div class="f04-ms"><span class="f04-sw" id="f04-p0">92 g · 1,3 g/kg</span><span class="f04-sw" id="f04-p1" style="opacity:0">126 g · 1,8 g/kg</span></div></div>
+        <div class="f04-m"><div class="f04-mbg" id="f04-b2"></div><div class="f04-mv"><i style="background:var(--gold-2)"></i><span>C</span></div><div class="f04-ms"><span class="f04-sw" id="f04-c0">121 g · 1,8 g/kg</span><span class="f04-sw" id="f04-c1t" style="opacity:0">170 g · 2,5 g/kg</span></div></div>
+      </div>
+      <div class="f04-btn" id="f04-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8 19 13M17.8 6.2 19 5M3 21l9-9M12.2 6.2 11 5"/></svg>Fechar a conta</div>
+      <div class="f04-ring" id="f04-ring"></div>
+      <svg class="f04-cursor" id="f04-cursor" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#16271d" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var q = 1 / 30, D = 6, S = 14, H = 84;
+      var G = function (t) { return +(t - S).toFixed(4); };
+      var tl = gsap.timeline({ paused: true });
+      gsap.set("#f04-chip", { x: 900, opacity: 0, filter: "blur(10px)" });
+      gsap.set("#f04-titulo", { opacity: 0, x: 200, filter: "blur(12px)" });
+      gsap.set("#f04-sub", { opacity: 0, y: 30 });
+      gsap.set("#f04-pill", { opacity: 0, x: 400, filter: "blur(12px)" });
+      gsap.set("#f04-btn", { opacity: 0, y: 30 });
+      gsap.set("#f04-kbg-ok", { clipPath: "circle(0% at 50% 50%)" });
+      gsap.set(["#f04-d1"], { y: -2 * H }); gsap.set(["#f04-d2"], { y: -1 * H }); gsap.set(["#f04-d3"], { y: -2 * H });
+      gsap.set(["#f04-c1", "#f04-c2"], { opacity: 0, y: 700 });
+      gsap.set("#f04-cursor", { x: 1500, y: 900, opacity: 0 });
+
+      /* entra no vetor do chicote (da direita) */
+      tl.to("#f04-chip", { x: 0, opacity: 1, filter: "blur(0px)", duration: 12 * q, ease: "expo.out" }, 0);
+      tl.set("#f04-chip", { className: "s-chip f04-chip on" }, G(14.5));
+      tl.to("#f04-titulo", { opacity: 1, x: 0, filter: "blur(0px)", duration: 14 * q, ease: "expo.out" }, 2 * q);
+      tl.to("#f04-pill", { opacity: 1, x: 0, filter: "blur(0px)", duration: 14 * q, ease: "expo.out" }, 4 * q);
+      tl.to("#f04-sub", { opacity: 1, y: 0, duration: 12 * q, ease: "expo.out" }, G(14.5));
+      tl.to("#f04-btn", { opacity: 1, y: 0, duration: 10 * q, ease: "expo.out" }, G(14.5));
+      /* o cursor vai até "Fechar a conta" e clica no tempo 15,5 */
+      tl.to("#f04-cursor", { opacity: 1, duration: 4 * q }, G(14.7));
+      tl.to("#f04-cursor", { x: 1100, y: 430, duration: 20 * q, ease: "power3.inOut" }, G(14.8));
+      tl.to("#f04-btn", { scale: .93, duration: 2 * q, ease: "power2.out" }, G(15.5));
+      tl.to("#f04-cursor", { scale: .85, duration: 2 * q }, G(15.5));
+      tl.to("#f04-btn", { scale: 1, duration: 6 * q, ease: "power2.out" }, G(15.5) + 2 * q);
+      tl.to("#f04-cursor", { scale: 1, duration: 4 * q }, G(15.5) + 2 * q);
+      tl.fromTo("#f04-ring", { opacity: 1, scale: 1 }, { opacity: 0, scale: 1.25, duration: 12 * q, ease: "power2.out", immediateRender: false }, G(15.5));
+      /* odômetro (caça-níquel dos números): 1.212 → 1.653, trava no tempo 16,5 */
+      tl.to("#f04-d1", { y: -16 * H, duration: 30 * q, ease: "power4.out" }, G(15.5));
+      tl.to("#f04-d2", { y: -15 * H, duration: 27 * q, ease: "power4.out" }, G(15.5) + q);
+      tl.to("#f04-d3", { y: -13 * H, duration: 24 * q, ease: "power4.out" }, G(15.5) + 2 * q);
+      tl.to("#f04-kbg-ok", { clipPath: "circle(80% at 50% 50%)", duration: 10 * q, ease: "power3.out" }, G(16.2));
+      tl.set("#f04-ka", { opacity: 0 }, G(16.4)); tl.set("#f04-kb", { opacity: 1 }, G(16.4));
+      tl.set(["#f04-p0", "#f04-c0"], { opacity: 0 }, G(16.4)); tl.set(["#f04-p1", "#f04-c1t"], { opacity: 1 }, G(16.4));
+      tl.to(["#f04-b1", "#f04-b2"], { backgroundColor: "#e4efe0", duration: 8 * q }, G(16.4));
+      tl.to("#f04-pill", { scale: 1.04, duration: 3 * q, ease: "power2.out" }, G(16.5));
+      tl.to("#f04-pill", { scale: 1, duration: 10 * q, ease: "power2.out" }, G(16.5) + 3 * q);
+      tl.to("#f04-cursor", { opacity: 0, x: 1180, y: 520, duration: 8 * q }, G(16.0));
+      /* a prova: qualidade do cardápio e o total do dia sobem nas batidas 17,0 e 17,5 */
+      tl.to("#f04-btn", { opacity: 0, y: -20, duration: 6 * q }, G(16.8));
+      tl.to("#f04-c1", { opacity: 1, y: 0, duration: 14 * q, ease: "expo.out" }, G(17.0));
+      tl.to("#f04-c2", { opacity: 1, y: 0, duration: 14 * q, ease: "expo.out" }, G(17.5));
+      tl.to("#f04-tudo", { scale: 1.025, duration: 2.2, ease: "none", transformOrigin: "1300px 540px" }, G(17.6));
+      /* saída: chicote para cima, corte em 20,00 */
+      tl.to("#f04-tudo", { y: -1500, filter: "blur(22px)", duration: 7 * q, ease: "power4.in" }, G(20.0) - 7 * q);
+      tl.to({}, { duration: D }, 0);
+      window.__timelines["f04-plano"] = tl;
+    })();
+  </script>
+</template>
+</body></html>

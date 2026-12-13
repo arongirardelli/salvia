@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Sálvia — o paciente de volta</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #16271d; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      .clip { position: absolute; inset: 0; }
+      .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+      /* os dois mundos da Sálvia: a barra escura (ink) e o creme dos cartões de vidro */
+      .mundo-escuro { background: #16271d url("assets/img/bg-escuro.jpg") center / cover no-repeat; }
+      .mundo-claro { background: #f3f6f2 url("assets/img/bg-claro.jpg") center / cover no-repeat; }
+      .bg { z-index: 0; }
+      .scene { z-index: 1; isolation: isolate; }
+      #el-01, #el-05, #el-06 { z-index: 2; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="61.6" data-fps="30" data-width="1920" data-height="1080">
+      <!-- mundos (grade de 120 BPM: 1 compasso = 2 s; drop em 8,00) -->
+      <div id="bg1" class="clip bg mundo-escuro" data-start="0" data-duration="4" data-track-index="0"></div>
+      <div id="bg2" class="clip bg mundo-claro" data-start="4" data-duration="22" data-track-index="0"></div>
+      <div id="bg3" class="clip bg mundo-escuro" data-start="26" data-duration="6" data-track-index="0"></div>
+      <div id="bg4" class="clip bg mundo-claro" data-start="32" data-duration="8" data-track-index="0"></div>
+      <div id="bg5" class="clip bg mundo-escuro" data-start="40" data-duration="2" data-track-index="0"></div>
+      <div id="bg6" class="clip bg mundo-claro" data-start="42" data-duration="5" data-track-index="0"></div>
+      <div id="bg7" class="clip bg mundo-escuro" data-start="47" data-duration="14.6" data-track-index="0"></div>
+
+      <div id="el-01" class="scene" data-composition-id="f01-hook" data-composition-src="compositions/frames/01-hook.html" data-start="0" data-duration="4.1" data-track-index="2" data-width="1920" data-height="1080"></div>
+      <div id="el-02" class="scene" data-composition-id="f02-pivo" data-composition-src="compositions/frames/02-pivo.html" data-start="3.9" data-duration="4.1" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="el-03" class="scene" data-composition-id="f03-radar" data-composition-src="compositions/frames/03-radar.html" data-start="8" data-duration="6" data-track-index="2" data-width="1920" data-height="1080"></div>
+      <div id="el-04" class="scene" data-composition-id="f04-plano" data-composition-src="compositions/frames/04-plano.html" data-start="14" data-duration="6" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="el-05" class="scene" data-composition-id="f05-sazonal" data-composition-src="compositions/frames/05-sazonal.html" data-start="20" data-duration="6.1" data-track-index="2" data-width="1920" data-height="1080"></div>
+      <div id="el-06" class="scene" data-composition-id="f06-app" data-composition-src="compositions/frames/06-app.html" data-start="26" data-duration="6.1" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="el-07" class="scene" data-composition-id="f07-relacao" data-composition-src="compositions/frames/07-relacao.html" data-start="32" data-duration="8" data-track-index="2" data-width="1920" data-height="1080"></div>
+      <div id="el-08" class="scene" data-composition-id="f08-academia" data-composition-src="compositions/frames/08-academia.html" data-start="40" data-duration="2" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="el-09" class="scene" data-composition-id="f09-porque" data-composition-src="compositions/frames/09-porque.html" data-start="42" data-duration="5" data-track-index="2" data-width="1920" data-height="1080"></div>
+      <div id="el-10" class="scene" data-composition-id="f10-volta" data-composition-src="compositions/frames/10-volta.html" data-start="47" data-duration="14.6" data-track-index="1" data-width="1920" data-height="1080"></div>
+
+      <audio id="trilha" src="assets/trilha-final.wav" data-start="0" data-duration="61.6" data-track-index="10" data-volume="1"></audio>
+    </div>
+    <script>
+      (function () {
+        var tl = gsap.timeline({ paused: true });
+        tl.to({}, { duration: 61.6 }, 0);
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>

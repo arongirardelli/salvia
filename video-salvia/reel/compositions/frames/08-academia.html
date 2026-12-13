@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>08 · Painel da academia</title></head>
+<body>
+<template>
+  <link rel="stylesheet" href="assets/salvia.css">
+  <style>
+    #root, #root * { box-sizing: border-box; }
+    #root { position: absolute; inset: 0; overflow: hidden; -webkit-font-smoothing: antialiased; }
+    .f08-tudo { position: absolute; inset: 0; }
+    .f08-chip { left: 700px; top: 64px; }
+    .f08-titulo { position: absolute; left: 0; top: 196px; width: 1920px; text-align: center; font-size: 92px; color: #eef3ec; white-space: nowrap; }
+    .f08-titulo em { color: var(--gold-2); }
+    .f08-k { position: absolute; width: 680px; height: 254px; border-radius: 34px; box-shadow: var(--sombra-escuro); }
+    .f08-nota { position: absolute; left: 0; top: 990px; width: 1920px; text-align: center; color: rgba(238,243,236,.5); font-size: 28px; }
+  </style>
+  <div id="root" data-composition-id="f08-academia" data-width="1920" data-height="1080">
+    <div class="f08-tudo" id="f08-tudo">
+      <div class="s-chip escuro f08-chip" id="f08-chip"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></span>Painel da academia</div>
+      <div class="f08-titulo s-titulo" id="f08-titulo">E a academia vê o <em>resultado</em>.</div>
+      <div class="s-card f08-k" id="f08-k0" style="left:260px;top:390px"><img src="assets/img/gym-kpi0.png" alt=""></div>
+      <div class="s-card f08-k" id="f08-k1" style="left:980px;top:390px"><img src="assets/img/gym-kpi1.png" alt=""></div>
+      <div class="s-card f08-k" id="f08-k2" style="left:260px;top:684px"><img src="assets/img/gym-kpi2.png" alt=""></div>
+      <div class="s-card f08-k" id="f08-k3" style="left:980px;top:684px"><img src="assets/img/gym-kpi3.png" alt=""></div>
+      <div class="f08-nota s-rotulo" id="f08-nota">Painel B2B · números de demonstração do protótipo</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var q = 1 / 30, D = 2, S = 40;
+      var G = function (t) { return +(t - S).toFixed(4); };
+      var tl = gsap.timeline({ paused: true });
+      var K = ["#f08-k0", "#f08-k1", "#f08-k2", "#f08-k3"];
+      gsap.set("#f08-tudo", { x: 1400, filter: "blur(18px)" });
+      gsap.set(K, { opacity: 0, scale: 1.35 });
+      gsap.set("#f08-nota", { opacity: 0 });
+      /* entra no vetor do chicote (da direita) */
+      tl.to("#f08-tudo", { x: 0, filter: "blur(0px)", duration: 10 * q, ease: "expo.out" }, 0);
+      tl.set("#f08-chip", { className: "s-chip escuro f08-chip on" }, G(40.25));
+      /* os quatro números socam nas colcheias */
+      K.forEach(function (k, i) {
+        tl.to(k, { opacity: 1, scale: 1, duration: 5 * q, ease: "power4.out" }, G(40.5) + i * 0.25 - q);
+      });
+      tl.to("#f08-nota", { opacity: 1, duration: 8 * q }, G(41.2));
+      tl.to(K, { y: -12, duration: .7, ease: "none" }, G(41.25));
+      /* chicote para baixo, corte em 42,00 */
+      tl.to("#f08-tudo", { y: 1300, filter: "blur(22px)", duration: 6 * q, ease: "power4.in" }, G(42.0) - 6 * q);
+      tl.to({}, { duration: D }, 0);
+      window.__timelines["f08-academia"] = tl;
+    })();
+  </script>
+</template>
+</body></html>

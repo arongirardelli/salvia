@@ -1,0 +1,543 @@
+[
+{
+"som": "clique",
+"t": 0.5,
+"ganho": -17,
+"args": {
+"freq": 2400
+}
+},
+{
+"som": "clique",
+"t": 1.0,
+"ganho": -17,
+"args": {
+"freq": 2500
+}
+},
+{
+"som": "clique",
+"t": 1.5,
+"ganho": -17,
+"args": {
+"freq": 2600
+}
+},
+{
+"som": "clique",
+"t": 2.0,
+"ganho": -17,
+"args": {
+"freq": 2700
+}
+},
+{
+"som": "clique",
+"t": 2.5,
+"ganho": -17,
+"args": {
+"freq": 2800
+}
+},
+{
+"som": "swish",
+"t": 3.0,
+"ganho": -15
+},
+{
+"som": "pop",
+"t": 3.1,
+"ganho": -14
+},
+{
+"som": "whoosh",
+"t": 4.0,
+"ganho": -8
+},
+{
+"som": "subdrop",
+"t": 4.0,
+"ganho": -12
+},
+{
+"som": "clique",
+"t": 5.75,
+"ganho": -13
+},
+{
+"som": "cacaniquel",
+"t": 6.5,
+"ganho": -13
+},
+{
+"som": "clique",
+"t": 6.5,
+"ganho": -11,
+"args": {
+"freq": 3400
+}
+},
+{
+"som": "swish",
+"t": 7.1,
+"ganho": -13
+},
+{
+"som": "whoosh",
+"t": 8.0,
+"ganho": -7,
+"args": {
+"dur": 0.6
+}
+},
+{
+"som": "impacto",
+"t": 8.0,
+"ganho": -5
+},
+{
+"som": "clique",
+"t": 9.0,
+"ganho": -13
+},
+{
+"som": "clique",
+"t": 9.5,
+"ganho": -11,
+"args": {
+"freq": 3400
+}
+},
+{
+"som": "tique",
+"t": 10.5,
+"ganho": -17
+},
+{
+"som": "tique",
+"t": 11.0,
+"ganho": -17
+},
+{
+"som": "tique",
+"t": 11.5,
+"ganho": -17
+},
+{
+"som": "tique",
+"t": 12.0,
+"ganho": -17
+},
+{
+"som": "pop",
+"t": 12.5,
+"ganho": -12
+},
+{
+"som": "whoosh",
+"t": 14.0,
+"ganho": -8,
+"args": {
+"seed": 3
+}
+},
+{
+"som": "clique",
+"t": 14.5,
+"ganho": -11,
+"args": {
+"freq": 3400
+}
+},
+{
+"som": "clique",
+"t": 15.5,
+"ganho": -7,
+"args": {
+"freq": 2600
+}
+},
+{
+"som": "cacaniquel",
+"t": 16.5,
+"ganho": -12,
+"args": {
+"dur": 0.95,
+"n_tiques": 12
+}
+},
+{
+"som": "ding",
+"t": 16.5,
+"ganho": -13
+},
+{
+"som": "swish",
+"t": 17.0,
+"ganho": -15
+},
+{
+"som": "swish",
+"t": 17.5,
+"ganho": -15,
+"args": {
+"seed": 2
+}
+},
+{
+"som": "whoosh",
+"t": 20.0,
+"ganho": -8,
+"args": {
+"seed": 5
+}
+},
+{
+"som": "clique",
+"t": 20.5,
+"ganho": -11,
+"args": {
+"freq": 3400
+}
+},
+{
+"som": "swish",
+"t": 21.5,
+"ganho": -17,
+"args": {
+"seed": 86
+}
+},
+{
+"som": "swish",
+"t": 22.0,
+"ganho": -17,
+"args": {
+"seed": 88
+}
+},
+{
+"som": "swish",
+"t": 22.25,
+"ganho": -17,
+"args": {
+"seed": 89
+}
+},
+{
+"som": "swish",
+"t": 22.5,
+"ganho": -17,
+"args": {
+"seed": 90
+}
+},
+{
+"som": "swish",
+"t": 23.0,
+"ganho": -17,
+"args": {
+"seed": 92
+}
+},
+{
+"som": "whoosh",
+"t": 24.0,
+"ganho": -13,
+"args": {
+"seed": 7,
+"dur": 0.5
+}
+},
+{
+"som": "pop",
+"t": 24.5,
+"ganho": -13
+},
+{
+"som": "swish",
+"t": 26.0,
+"ganho": -11,
+"args": {
+"seed": 9
+}
+},
+{
+"som": "clique",
+"t": 26.75,
+"ganho": -11,
+"args": {
+"freq": 3400
+}
+},
+{
+"som": "swish",
+"t": 27.5,
+"ganho": -14,
+"args": {
+"seed": 10
+}
+},
+{
+"som": "swish",
+"t": 28.5,
+"ganho": -14,
+"args": {
+"seed": 11
+}
+},
+{
+"som": "whoosh",
+"t": 29.5,
+"ganho": -13,
+"args": {
+"seed": 12
+}
+},
+{
+"som": "whoosh",
+"t": 32.0,
+"ganho": -8,
+"args": {
+"seed": 13
+}
+},
+{
+"som": "clique",
+"t": 32.75,
+"ganho": -11,
+"args": {
+"freq": 3400
+}
+},
+{
+"som": "pop",
+"t": 33.0,
+"ganho": -10
+},
+{
+"som": "digitar",
+"t": 34.3,
+"ganho": -21,
+"args": {
+"n_teclas": 6
+}
+},
+{
+"som": "pop",
+"t": 34.5,
+"ganho": -10,
+"args": {
+"f0": 990
+}
+},
+{
+"som": "ding",
+"t": 34.55,
+"ganho": -15
+},
+{
+"som": "swish",
+"t": 35.0,
+"ganho": -16,
+"args": {
+"seed": 14
+}
+},
+{
+"som": "whoosh",
+"t": 36.0,
+"ganho": -12,
+"args": {
+"seed": 15
+}
+},
+{
+"som": "swish",
+"t": 37.3,
+"ganho": -14,
+"args": {
+"seed": 16
+}
+},
+{
+"som": "whoosh",
+"t": 40.0,
+"ganho": -8,
+"args": {
+"seed": 17
+}
+},
+{
+"som": "clique",
+"t": 40.25,
+"ganho": -11,
+"args": {
+"freq": 3400
+}
+},
+{
+"som": "pop",
+"t": 40.5,
+"ganho": -11,
+"args": {
+"f0": 700
+}
+},
+{
+"som": "pop",
+"t": 40.75,
+"ganho": -11,
+"args": {
+"f0": 790
+}
+},
+{
+"som": "pop",
+"t": 41.0,
+"ganho": -11,
+"args": {
+"f0": 880
+}
+},
+{
+"som": "pop",
+"t": 41.25,
+"ganho": -11,
+"args": {
+"f0": 970
+}
+},
+{
+"som": "whoosh",
+"t": 42.0,
+"ganho": -9,
+"args": {
+"seed": 18
+}
+},
+{
+"som": "clique",
+"t": 42.5,
+"ganho": -14,
+"args": {
+"freq": 2500
+}
+},
+{
+"som": "pop",
+"t": 42.57,
+"ganho": -14,
+"args": {
+"f0": 1100
+}
+},
+{
+"som": "clique",
+"t": 43.0,
+"ganho": -14,
+"args": {
+"freq": 2650
+}
+},
+{
+"som": "pop",
+"t": 43.07,
+"ganho": -14,
+"args": {
+"f0": 1100
+}
+},
+{
+"som": "clique",
+"t": 43.5,
+"ganho": -14,
+"args": {
+"freq": 2800
+}
+},
+{
+"som": "pop",
+"t": 43.57,
+"ganho": -14,
+"args": {
+"f0": 1100
+}
+},
+{
+"som": "clique",
+"t": 44.0,
+"ganho": -14,
+"args": {
+"freq": 2950
+}
+},
+{
+"som": "pop",
+"t": 44.07,
+"ganho": -14,
+"args": {
+"f0": 1100
+}
+},
+{
+"som": "clique",
+"t": 44.5,
+"ganho": -14,
+"args": {
+"freq": 3100
+}
+},
+{
+"som": "pop",
+"t": 44.57,
+"ganho": -14,
+"args": {
+"f0": 1100
+}
+},
+{
+"som": "ding",
+"t": 45.5,
+"ganho": -14,
+"args": {
+"f0": 1760.0
+}
+},
+{
+"som": "swish",
+"t": 50.0,
+"ganho": -12,
+"args": {
+"seed": 19
+}
+},
+{
+"som": "riser",
+"t": 54.0,
+"ganho": -12
+},
+{
+"som": "impacto",
+"t": 54.0,
+"ganho": -4
+},
+{
+"som": "subdrop",
+"t": 54.0,
+"ganho": -7
+},
+{
+"som": "whoosh",
+"t": 55.5,
+"ganho": -15,
+"args": {
+"seed": 20
+}
+},
+{
+"som": "ding",
+"t": 56.07,
+"ganho": -13
+}
+]

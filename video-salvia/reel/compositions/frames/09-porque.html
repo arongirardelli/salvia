@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>09 · Por que a Sálvia</title></head>
+<body>
+<template>
+  <link rel="stylesheet" href="assets/salvia.css">
+  <style>
+    #root, #root * { box-sizing: border-box; }
+    #root { position: absolute; inset: 0; overflow: hidden; -webkit-font-smoothing: antialiased; }
+    .f09-tudo { position: absolute; inset: 0; }
+    .f09-titulo { position: absolute; left: 110px; top: 92px; font-size: 104px; color: var(--ink); white-space: nowrap; }
+    .f09-col { position: absolute; left: 1580px; top: 250px; width: 250px; height: 760px; border-radius: 40px; background: var(--ink);
+      box-shadow: 0 0 0 5px rgba(207,168,101,.35), 0 40px 80px -30px rgba(22,39,29,.6); }
+    .f09-h { position: absolute; top: 290px; width: 250px; text-align: center; color: var(--muted); }
+    .f09-h.s { color: var(--gold-2); }
+    .f09-row { position: absolute; left: 110px; width: 1720px; height: 116px; }
+    .f09-row .lb { position: absolute; left: 0; top: 0; height: 116px; width: 1000px; display: flex; align-items: center; font: 600 40px/1.15 var(--sans); color: var(--text); letter-spacing: -.01em; }
+    .f09-row .ln { position: absolute; left: 0; bottom: 0; width: 1440px; height: 1.5px; background: rgba(31,52,39,.12); }
+    .f09-m { position: absolute; top: 28px; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font: 700 32px/1 var(--sans); }
+    .f09-m.ok { background: var(--sage-soft); color: var(--accent-2); }
+    .f09-m.no { color: #8a958d; font-weight: 500; font-size: 44px; }
+    .f09-m.sv { background: var(--gold-2); color: var(--ink); }
+    .f09-nota { position: absolute; left: 112px; top: 1018px; font: 500 28px/1 var(--sans); color: var(--muted); }
+  </style>
+  <div id="root" data-composition-id="f09-porque" data-width="1920" data-height="1080">
+    <div class="f09-tudo" id="f09-tudo">
+      <div class="f09-titulo s-titulo" id="f09-titulo">Por que a <em>Sálvia</em>?</div>
+      <div class="f09-col" id="f09-col"></div>
+      <div class="f09-h s-rotulo" id="f09-h1" style="left:1090px">Prime Coach</div>
+      <div class="f09-h s-rotulo" id="f09-h2" style="left:1335px">Gaia</div>
+      <div class="f09-h s-rotulo s" id="f09-h3" style="left:1580px">Sálvia</div>
+
+      <div class="f09-row" id="f09-r0" style="top:370px"><div class="lb">Ficha, plano alimentar e avaliações</div><div class="ln"></div>
+        <span class="f09-m ok" style="left:1075px">✓</span><span class="f09-m ok" style="left:1320px">✓</span><span class="f09-m sv" id="f09-s0" style="left:1565px">✓</span></div>
+      <div class="f09-row" id="f09-r1" style="top:486px"><div class="lb">Radar de risco de abandono</div><div class="ln"></div>
+        <span class="f09-m no" style="left:1075px">–</span><span class="f09-m no" style="left:1320px">–</span><span class="f09-m sv" id="f09-s1" style="left:1565px">✓</span></div>
+      <div class="f09-row" id="f09-r2" style="top:602px"><div class="lb">Prescrição que vira receita e lista de compras</div><div class="ln"></div>
+        <span class="f09-m no" style="left:1075px">–</span><span class="f09-m no" style="left:1320px">–</span><span class="f09-m sv" id="f09-s2" style="left:1565px">✓</span></div>
+      <div class="f09-row" id="f09-r3" style="top:718px"><div class="lb">Dieta que bate a meta sem depender de IA</div><div class="ln"></div>
+        <span class="f09-m no" style="left:1075px">–</span><span class="f09-m no" style="left:1320px">–</span><span class="f09-m sv" id="f09-s3" style="left:1565px">✓</span></div>
+      <div class="f09-row" id="f09-r4" style="top:834px"><div class="lb">Painel B2B para a academia</div><div class="ln"></div>
+        <span class="f09-m no" style="left:1075px">–</span><span class="f09-m no" style="left:1320px">–</span><span class="f09-m sv" id="f09-s4" style="left:1565px">✓</span></div>
+      <div class="f09-nota" id="f09-nota">Benchmark interno de 06/12/2026: Prime Coach e Gaia analisados por dentro.</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var q = 1 / 30, D = 5, S = 42;
+      var G = function (t) { return +(t - S).toFixed(4); };
+      var tl = gsap.timeline({ paused: true });
+      var R = ["#f09-r0", "#f09-r1", "#f09-r2", "#f09-r3", "#f09-r4"];
+      var SV = ["#f09-s0", "#f09-s1", "#f09-s2", "#f09-s3", "#f09-s4"];
+      gsap.set("#f09-tudo", { y: -1200, filter: "blur(18px)" });
+      gsap.set(R, { opacity: 0, x: 80 });
+      gsap.set(SV, { scale: 0 });
+      gsap.set("#f09-col", { clipPath: "inset(0% 0% 100% 0% round 40px)" });
+      gsap.set(["#f09-h1", "#f09-h2", "#f09-h3", "#f09-nota"], { opacity: 0 });
+      /* entra de cima (mesmo vetor do chicote para baixo) */
+      tl.to("#f09-tudo", { y: 0, filter: "blur(0px)", duration: 12 * q, ease: "expo.out" }, 0);
+      tl.to(["#f09-h1", "#f09-h2", "#f09-h3"], { opacity: 1, duration: 8 * q }, G(42.3));
+      tl.to("#f09-col", { clipPath: "inset(0% 0% 0% 0% round 40px)", duration: 16 * q, ease: "power3.inOut" }, G(42.3));
+      /* uma linha por tempo: 42,5 · 43,0 · 43,5 · 44,0 · 44,5 */
+      R.forEach(function (r, i) {
+        tl.to(r, { opacity: 1, x: 0, duration: 9 * q, ease: "expo.out" }, G(42.5) + i * 0.5 - 2 * q);
+        tl.to(SV[i], { scale: 1, duration: 8 * q, ease: "back.out(2.6)" }, G(42.5) + i * 0.5 + 2 * q);
+      });
+      tl.to("#f09-nota", { opacity: 1, duration: 10 * q }, G(45.0));
+      tl.to("#f09-col", { boxShadow: "0 0 0 10px rgba(207,168,101,.55), 0 0 90px rgba(207,168,101,.55)", duration: 8 * q, ease: "power2.out" }, G(45.5));
+      tl.to("#f09-tudo", { scale: 1.03, duration: 1.4, ease: "none", transformOrigin: "1200px 600px" }, G(45.3));
+      /* some em 47,00 (o vazio antes do payoff) */
+      tl.to("#f09-tudo", { opacity: 0, scale: .94, filter: "blur(10px)", duration: 5 * q, ease: "power3.in" }, G(47.0) - 5 * q);
+      tl.to({}, { duration: D }, 0);
+      window.__timelines["f09-porque"] = tl;
+    })();
+  </script>
+</template>
+</body></html>

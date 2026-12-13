@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>03 · Radar de atenção</title></head>
+<body>
+<template>
+  <link rel="stylesheet" href="assets/salvia.css">
+  <style>
+    #root, #root * { box-sizing: border-box; }
+    #root { position: absolute; inset: 0; overflow: hidden; -webkit-font-smoothing: antialiased; }
+    .f03-tudo { position: absolute; inset: 0; }
+    .f03-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    .f03-tela { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .f03-radar { left: 211px; top: 530px; width: 921px; height: 684px; border-radius: 28px; }
+    .f03-hl { position: absolute; left: 215px; top: 606px; width: 913px; height: 76px; border-radius: 18px; border: 3px solid var(--gold);
+      background: rgba(207,168,101,.10); box-shadow: 0 0 24px rgba(207,168,101,.35); }
+    .f03-chip { left: 110px; top: 150px; }
+    .f03-titulo { position: absolute; left: 110px; top: 300px; width: 640px; font-size: 92px; color: var(--ink); }
+    .f03-sub { position: absolute; left: 112px; top: 650px; width: 600px; }
+    .f03-toast { position: absolute; left: 110px; top: 860px; height: 76px; padding: 0 34px 0 22px; border-radius: 999px; background: var(--ink); color: #fff;
+      display: flex; align-items: center; gap: 16px; font: 600 28px/1 var(--sans); box-shadow: 0 24px 50px -16px rgba(22,39,29,.6); white-space: nowrap; }
+    .f03-toast i { width: 40px; height: 40px; border-radius: 50%; background: var(--gold-2); color: var(--ink); display: grid; place-items: center; font-style: normal; font-size: 24px; }
+  </style>
+  <div id="root" data-composition-id="f03-radar" data-width="1920" data-height="1080">
+    <div class="f03-tudo" id="f03-tudo">
+      <div class="f03-cam" id="f03-cam">
+        <img class="f03-tela" id="f03-tela" src="assets/img/s-hoje.jpg" alt="">
+        <div class="s-card f03-radar" id="f03-radar" data-layout-allow-overlap><img src="assets/img/radar.png" alt=""></div>
+        <div class="f03-hl" id="f03-hl" data-layout-allow-overlap></div>
+      </div>
+      <div class="s-chip f03-chip" id="f03-chip"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/></svg></span>Radar de atenção</div>
+      <div class="f03-titulo s-titulo" id="f03-titulo">A Sálvia vê quem está <em>sumindo</em>.</div>
+      <div class="f03-sub s-sub" id="f03-sub">Risco de abandono, o motivo e a próxima ação. Todo dia, sem você procurar.</div>
+      <div class="f03-toast" id="f03-toast"><i>✓</i>Rafael Lima: mensagem de reengajamento pronta</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var q = 1 / 30, D = 6, S = 8;
+      var G = function (t) { return +(t - S).toFixed(4); };
+      var tl = gsap.timeline({ paused: true });
+      gsap.set("#f03-radar", { opacity: 0 });
+      gsap.set("#f03-hl", { opacity: 0, scaleX: .96 });
+      gsap.set("#f03-chip", { clipPath: "inset(0px 420px 0px 0px round 999px)", opacity: 0 });
+      gsap.set("#f03-titulo", { opacity: 0, y: 50, filter: "blur(10px)" });
+      gsap.set("#f03-sub", { opacity: 0, y: 30 });
+      gsap.set("#f03-toast", { opacity: 0, y: 40, scale: .9 });
+
+      /* 8,00 drop: tela cheia → a câmera vai até o radar (antecipação curta, assentamento longo) */
+      tl.to("#f03-cam", { x: 527.5, y: -443, scale: 1.15, duration: 22 * q, ease: "expo.inOut" }, G(8.1));
+      tl.to("#f03-radar", { opacity: 1, duration: 6 * q, ease: "none" }, G(8.35));
+      tl.to("#f03-tela", { opacity: 0, duration: 9 * q, ease: "power2.out" }, G(8.55));
+      /* chip nasce no tempo 9,0 e trava em 9,5 */
+      tl.set("#f03-chip", { opacity: 1 }, G(9.0));
+      tl.to("#f03-chip", { clipPath: "inset(0px 0px 0px 0px round 999px)", duration: 9 * q, ease: "power3.out" }, G(9.0));
+      tl.set("#f03-chip", { className: "s-chip f03-chip on" }, G(9.5));
+      tl.to("#f03-titulo", { opacity: 1, y: 0, filter: "blur(0px)", duration: 12 * q, ease: "expo.out" }, G(9.5));
+      tl.to("#f03-sub", { opacity: 1, y: 0, duration: 12 * q, ease: "expo.out" }, G(10.0));
+      /* anotação: varre o risco linha a linha, nas batidas */
+      tl.to("#f03-hl", { opacity: 1, scaleX: 1, duration: 5 * q, ease: "power3.out" }, G(10.5));
+      tl.to("#f03-hl", { y: 78, duration: 6 * q, ease: "power3.inOut" }, G(11.0));
+      tl.to("#f03-hl", { y: 157, duration: 6 * q, ease: "power3.inOut" }, G(11.5));
+      tl.to("#f03-hl", { y: 0, duration: 8 * q, ease: "power3.inOut" }, G(12.0));
+      tl.to("#f03-toast", { opacity: 1, y: 0, scale: 1, duration: 10 * q, ease: "back.out(1.6)" }, G(12.5));
+      /* deriva lenta na segura */
+      tl.to("#f03-cam", { x: 517, y: -452, scale: 1.165, duration: 3.6, ease: "none" }, G(10.0));
+      /* T6 chicote, corte em 14,00 */
+      tl.to("#f03-tudo", { x: -2700, scaleX: 1.08, filter: "blur(22px)", duration: 7 * q, ease: "power4.in" }, G(14.0) - 7 * q);
+      tl.to({}, { duration: D }, 0);
+      window.__timelines["f03-radar"] = tl;
+    })();
+  </script>
+</template>
+</body></html>

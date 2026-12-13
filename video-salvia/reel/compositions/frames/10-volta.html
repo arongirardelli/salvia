@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>10 · Não é mais um software. É o paciente de volta.</title></head>
+<body>
+<template>
+  <link rel="stylesheet" href="assets/salvia.css">
+  <style>
+    #root, #root * { box-sizing: border-box; }
+    #root { position: absolute; inset: 0; overflow: hidden; -webkit-font-smoothing: antialiased; }
+    .f10-frase { position: absolute; inset: 0; transform-origin: 960px 470px; }
+    .f10-l { position: absolute; left: 0; width: 1920px; display: flex; justify-content: center; gap: 34px; font-size: 128px; color: #eef3ec; }
+    .f10-w { display: inline-block; }
+    .f10-mu { position: relative; display: inline-block; color: var(--gold-2); }
+    .f10-risco { position: absolute; left: -10px; top: 56%; height: 8px; width: calc(100% + 20px); border-radius: 4px; background: var(--gold-2); transform-origin: 0 50%; }
+    .f10-soco { position: absolute; left: 0; top: 390px; width: 1920px; text-align: center; font-size: 150px; color: #eef3ec; white-space: nowrap; transform-origin: 960px 470px; }
+    .f10-soco em { color: var(--gold-2); }
+    .f10-flash { position: absolute; left: 0; top: 600px; width: 1920px; height: 8px; background: var(--gold-2); transform-origin: 960px 50%; }
+    .f10-lock { position: absolute; inset: 0; }
+    .f10-logo { position: absolute; left: 610px; top: 470px; width: 160px; height: 160px; }
+    .f10-marca { position: absolute; left: 810px; top: 452px; font-size: 176px; color: #fff; line-height: 1; letter-spacing: -.03em; }
+    .f10-tag { position: absolute; left: 818px; top: 640px; color: var(--gold-2); font-size: 30px; }
+    .f10-ln { position: absolute; left: 0; width: 1920px; text-align: center; font: 500 34px/1.3 var(--sans); color: rgba(238,243,236,.82); }
+    .f10-url { color: var(--gold-2); font-weight: 600; }
+    .f10-cab { position: absolute; top: 74px; color: rgba(238,243,236,.55); }
+    .f10-cab.e { left: 110px; } .f10-cab.d { right: 110px; }
+    .f10-preto { position: absolute; inset: 0; background: #0c150f; }
+  </style>
+  <div id="root" data-composition-id="f10-volta" data-width="1920" data-height="1080">
+    <div class="f10-frase" id="f10-frase">
+      <div class="f10-l s-titulo" style="top:330px"><span class="f10-w">Não</span><span class="f10-w">é</span><span class="f10-w f10-mu" id="f10-mu">mais um<i class="f10-risco" id="f10-risco"></i></span></div>
+      <div class="f10-l s-titulo" style="top:490px"><span class="f10-w">software</span><span class="f10-w">de</span><span class="f10-w">nutricionista.</span></div>
+    </div>
+    <div class="f10-soco s-titulo" id="f10-soco">É o paciente <em>de volta</em>.</div>
+    <div class="f10-flash" id="f10-flash"></div>
+
+    <div class="f10-lock" id="f10-lock">
+      <svg class="f10-logo" id="f10-logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="f10-lg-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a4134"/><stop offset="1" stop-color="#12201a"/></linearGradient>
+          <linearGradient id="f10-lg-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4d8bb"/><stop offset="1" stop-color="#7fa077"/></linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="18" fill="url(#f10-lg-bg)"/>
+        <rect x=".5" y=".5" width="63" height="63" rx="17.5" fill="none" stroke="#d4ad6a" stroke-opacity=".45"/>
+        <path d="M32 11c10.5 8.4 14.6 17.6 12.4 27.8C42.8 47 37.4 52 32 52s-10.8-5-12.4-13.2C17.4 28.6 21.5 19.4 32 11z" fill="url(#f10-lg-leaf)"/>
+        <path d="M32 19v31M32 30l-7-5.2M32 38.5l8-6" stroke="#1a2b21" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="47" cy="17" r="2.6" fill="#d4ad6a"/>
+      </svg>
+      <div class="f10-marca s-titulo" id="f10-marca">Sálvia</div>
+      <div class="f10-tag s-rotulo" id="f10-tag">Nutrição de precisão</div>
+      <div class="f10-ln" id="f10-ln1" style="top:780px">Nutricionista, paciente e academia no mesmo ecossistema.</div>
+      <div class="f10-ln" id="f10-ln2" style="top:836px">Piloto na clínica Toyama a partir de janeiro.</div>
+      <div class="f10-ln f10-url" id="f10-ln3" style="top:910px">salvia-nutri.arongirardelli.workers.dev</div>
+      <div class="f10-cab e s-rotulo" id="f10-cab-e">Sálvia · apresentação aos sócios</div>
+      <div class="f10-cab d s-rotulo" id="f10-cab-d">Dez · 2026</div>
+    </div>
+    <div class="f10-preto" id="f10-preto"></div>
+  </div>
+  <script>
+    (function () {
+      var q = 1 / 30, D = 14.6, S = 47;
+      var G = function (t) { return +(t - S).toFixed(4); };
+      var tl = gsap.timeline({ paused: true });
+      var ws = Array.prototype.slice.call(document.querySelectorAll("#f10-frase .f10-w"));
+      gsap.set(ws, { opacity: 0, x: 220, filter: "blur(14px)" });
+      gsap.set("#f10-risco", { scaleX: 0 });
+      gsap.set("#f10-soco", { opacity: 0, scale: 1.45 });
+      gsap.set("#f10-flash", { opacity: 0, scaleX: 0 });
+      gsap.set(["#f10-logo", "#f10-marca", "#f10-tag", "#f10-ln1", "#f10-ln2", "#f10-ln3", "#f10-cab-e", "#f10-cab-d"], { opacity: 0, y: 30, filter: "blur(8px)" });
+      gsap.set("#f10-preto", { opacity: 0 });
+
+      /* 1 quadro de vazio; a frase entra da direita em cascata (a música abre o respiro) */
+      ws.forEach(function (w, i) {
+        tl.to(w, { opacity: 1, x: 0, filter: "blur(0px)", duration: 9 * q, ease: "expo.out" }, 2 * q + i * 4 * q);
+      });
+      /* o "mais um" do começo ganha o risco (50,0) */
+      tl.to("#f10-risco", { scaleX: 1, duration: 9 * q, ease: "power3.inOut" }, G(50.0) - 3 * q);
+      tl.to("#f10-mu", { opacity: .55, duration: 9 * q }, G(50.0));
+      /* segura encolhendo devagar, antecipa rápido e o soco pousa no tempo 1 (54,00) */
+      tl.to("#f10-frase", { scale: .86, duration: 6.3, ease: "sine.inOut" }, G(47.4));
+      tl.to("#f10-frase", { scale: .3, opacity: 0, filter: "blur(8px)", duration: 5 * q, ease: "power4.in" }, G(54.0) - 5 * q);
+      tl.set("#f10-soco", { opacity: 1 }, G(54.0));
+      tl.to("#f10-soco", { scale: .94, duration: 16 * q, ease: "expo.out" }, G(54.0));
+      tl.fromTo("#f10-flash", { opacity: 1, scaleX: 1 }, { opacity: 0, scaleX: .12, duration: 14 * q, ease: "expo.out", immediateRender: false }, G(54.0));
+      /* lockup: a frase sobe e a marca assenta (55,5) */
+      tl.to("#f10-soco", { y: -250, scale: .56, duration: 18 * q, ease: "power3.inOut" }, G(55.5));
+      [["#f10-logo", 56.0], ["#f10-marca", 56.07], ["#f10-tag", 56.25], ["#f10-ln1", 56.75], ["#f10-ln2", 56.9], ["#f10-ln3", 57.25], ["#f10-cab-e", 57.5], ["#f10-cab-d", 57.5]].forEach(function (e) {
+        tl.to(e[0], { opacity: 1, y: 0, filter: "blur(0px)", duration: 12 * q, ease: "expo.out" }, G(e[1]));
+      });
+      tl.to("#f10-lock", { scale: 1.02, duration: 4.5, ease: "none", transformOrigin: "960px 560px" }, G(56.5));
+      tl.to("#f10-preto", { opacity: 1, duration: 18 * q, ease: "power1.in" }, G(61.6) - 18 * q);
+      tl.to({}, { duration: D }, 0);
+      window.__timelines["f10-volta"] = tl;
+    })();
+  </script>
+</template>
+</body></html>

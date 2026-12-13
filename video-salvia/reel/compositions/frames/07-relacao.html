@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>07 · Ele fala. Você responde.</title></head>
+<body>
+<template>
+  <link rel="stylesheet" href="assets/salvia.css">
+  <style>
+    #root, #root * { box-sizing: border-box; }
+    #root { position: absolute; inset: 0; overflow: hidden; -webkit-font-smoothing: antialiased; }
+    .f07-tudo { position: absolute; inset: 0; }
+    .f07-chip { left: 110px; top: 150px; }
+    .f07-t { position: absolute; left: 110px; width: 820px; font-size: 108px; color: var(--ink); white-space: nowrap; }
+    .f07-sub { position: absolute; left: 112px; top: 700px; width: 720px; }
+    .f07-dir { position: absolute; inset: 0; }
+    .f07-chat { position: absolute; left: 960px; top: 120px; width: 860px; height: 600px; border-radius: 36px; background: rgba(255,255,255,.94);
+      border: 1.5px solid var(--line); box-shadow: var(--sombra); overflow: hidden; }
+    .f07-head { height: 112px; display: flex; align-items: center; gap: 22px; padding: 0 34px; border-bottom: 1.5px solid rgba(31,52,39,.08); }
+    .f07-av { width: 68px; height: 68px; border-radius: 50%; background: #d9ece2; color: var(--accent-2); display: grid; place-items: center; font: 700 28px/1 var(--sans); }
+    .f07-head b { display: block; font: 700 32px/1.1 var(--sans); color: var(--text); }
+    .f07-head small { display: block; font: 500 24px/1.3 var(--sans); color: var(--muted); }
+    .f07-b { position: absolute; max-width: 600px; padding: 24px 30px; border-radius: 30px; font: 500 31px/1.35 var(--sans); }
+    .f07-b1 { left: 34px; top: 150px; background: var(--sage-50); border: 1.5px solid rgba(76,125,83,.16); color: var(--text); border-bottom-left-radius: 10px; }
+    .f07-b2 { right: 34px; top: 330px; background: var(--ink); color: #fff; border-bottom-right-radius: 10px; }
+    .f07-b small { display: block; margin-top: 8px; font: 600 21px/1 var(--sans); opacity: .6; }
+    .f07-dots { position: absolute; right: 34px; top: 350px; height: 64px; width: 128px; border-radius: 32px; background: var(--ink); display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .f07-dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--gold-2); display: block; }
+    .f07-fb { left: 960px; top: 760px; width: 860px; height: 323px; }
+    .f07-peso { left: 960px; top: 110px; width: 860px; height: 428px; }
+    .f07-cmp { left: 960px; top: 560px; width: 860px; height: 414px; }
+  </style>
+  <div id="root" data-composition-id="f07-relacao" data-width="1920" data-height="1080">
+    <div class="f07-tudo" id="f07-tudo">
+      <div class="s-chip f07-chip" id="f07-chip"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>Acompanhamento</div>
+      <div class="f07-t s-titulo" id="f07-t1" style="top:300px">O paciente fala.</div>
+      <div class="f07-t s-titulo" id="f07-t2" style="top:450px"><em>Você responde.</em></div>
+      <div class="f07-t s-titulo" id="f07-t3" style="top:300px">Os dois veem</div>
+      <div class="f07-t s-titulo" id="f07-t4" style="top:450px"><em>o progresso.</em></div>
+      <div class="f07-sub s-sub" id="f07-sub">Feedback semanal com nota, conversa no app, peso, medidas e avaliações comparadas.</div>
+
+      <div class="f07-dir" id="f07-dirA">
+        <div class="f07-chat" id="f07-chat">
+          <div class="f07-head"><span class="f07-av">MC</span><span><b>Marina Costa</b><small>pelo app do paciente</small></span></div>
+          <div class="f07-b f07-b1" id="f07-b1">Oi! Posso trocar a tilápia do jantar por frango hoje?<small data-layout-ignore>19:42</small></div>
+          <div class="f07-dots" id="f07-dots"><i id="f07-d1"></i><i id="f07-d2"></i><i id="f07-d3"></i></div>
+          <div class="f07-b f07-b2" id="f07-b2">Pode sim! Mesma porção, grelhado. A proteína do jantar continua batendo.<small data-layout-ignore>19:44 · Aron, nutricionista</small></div>
+        </div>
+        <div class="s-card f07-fb" id="f07-fb"><img src="assets/img/acomp-fb.png" alt=""></div>
+      </div>
+      <div class="f07-dir" id="f07-dirB">
+        <div class="s-card f07-peso" id="f07-peso"><img src="assets/img/peso.png" alt=""></div>
+        <div class="s-card f07-cmp" id="f07-cmp"><img src="assets/img/comparar.png" alt=""></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var q = 1 / 30, D = 8, S = 32;
+      var G = function (t) { return +(t - S).toFixed(4); };
+      var tl = gsap.timeline({ paused: true });
+      gsap.set("#f07-chip", { clipPath: "inset(0px 400px 0px 0px round 999px)", opacity: 0 });
+      gsap.set(["#f07-t1", "#f07-t2", "#f07-t3", "#f07-t4"], { opacity: 0, y: 50, filter: "blur(12px)" });
+      gsap.set("#f07-sub", { opacity: 0, y: 24 });
+      gsap.set("#f07-chat", { opacity: 0, scale: .7, y: 60 });
+      gsap.set(["#f07-b1", "#f07-b2"], { opacity: 0, y: 30, scale: .9 });
+      gsap.set("#f07-dots", { opacity: 0, scale: .6 });
+      gsap.set("#f07-fb", { opacity: 0, y: 300 });
+      gsap.set(["#f07-peso", "#f07-cmp"], { opacity: 0, y: 900 });
+      gsap.set("#f07-cmp", { clipPath: "inset(0% 100% 0% 0% round 30px)" });
+
+      /* vem do mergulho na conversa: o painel de chat assenta (longo) */
+      tl.to("#f07-chat", { opacity: 1, scale: 1, y: 0, duration: 16 * q, ease: "expo.out" }, 0);
+      tl.set("#f07-chip", { opacity: 1 }, G(32.25));
+      tl.to("#f07-chip", { clipPath: "inset(0px 0px 0px 0px round 999px)", duration: 9 * q, ease: "power3.out" }, G(32.25));
+      tl.set("#f07-chip", { className: "s-chip f07-chip on" }, G(32.75));
+      /* "Ele fala." + a mensagem da paciente (33,0) */
+      tl.to("#f07-t1", { opacity: 1, y: 0, filter: "blur(0px)", duration: 14 * q, ease: "expo.out" }, G(33.0) - 2 * q);
+      tl.to("#f07-b1", { opacity: 1, y: 0, scale: 1, duration: 12 * q, ease: "back.out(1.5)" }, G(33.0));
+      /* digitando… e "Você responde." (34,5) */
+      tl.to("#f07-dots", { opacity: 1, scale: 1, duration: 6 * q, ease: "back.out(2)" }, G(33.7));
+      [["#f07-d1", 0], ["#f07-d2", 3], ["#f07-d3", 6]].forEach(function (d) {
+        tl.to(d[0], { y: -10, duration: 5 * q, ease: "sine.inOut", yoyo: true, repeat: 1 }, G(33.75) + d[1] * q);
+        tl.to(d[0], { y: -10, duration: 5 * q, ease: "sine.inOut", yoyo: true, repeat: 1 }, G(34.1) + d[1] * q);
+      });
+      tl.to("#f07-dots", { opacity: 0, scale: .6, duration: 3 * q }, G(34.5) - 3 * q);
+      tl.to("#f07-b2", { opacity: 1, y: 0, scale: 1, duration: 12 * q, ease: "back.out(1.5)" }, G(34.5));
+      tl.to("#f07-t2", { opacity: 1, y: 0, filter: "blur(0px)", duration: 14 * q, ease: "expo.out" }, G(34.5) - 2 * q);
+      /* o feedback semanal com nota sobe (35,0) */
+      tl.to("#f07-fb", { opacity: 1, y: 0, duration: 16 * q, ease: "expo.out" }, G(35.0));
+      tl.to("#f07-dirA", { y: -40, duration: 1.5, ease: "none" }, G(35.4));
+      /* troca de bloco no tempo 1 do compasso (36,0): sobe tudo, entra o progresso */
+      tl.to("#f07-dirA", { y: -1200, filter: "blur(10px)", duration: 10 * q, ease: "power3.in" }, G(36.0) - 8 * q);
+      tl.to(["#f07-t1", "#f07-t2"], { opacity: 0, y: -60, filter: "blur(10px)", duration: 8 * q, ease: "power3.in" }, G(36.0) - 8 * q);
+      tl.to("#f07-t3", { opacity: 1, y: 0, filter: "blur(0px)", duration: 14 * q, ease: "expo.out" }, G(36.0));
+      tl.to("#f07-t4", { opacity: 1, y: 0, filter: "blur(0px)", duration: 14 * q, ease: "expo.out" }, G(36.25));
+      tl.to("#f07-sub", { opacity: 1, y: 0, duration: 12 * q, ease: "expo.out" }, G(36.75));
+      tl.to("#f07-peso", { opacity: 1, y: 0, duration: 16 * q, ease: "expo.out" }, G(36.0) - 2 * q);
+      /* cortina: a comparação de avaliações se revela da esquerda (37,0) */
+      tl.set("#f07-cmp", { opacity: 1, y: 0 }, G(37.0));
+      tl.to("#f07-cmp", { clipPath: "inset(0% 0% 0% 0% round 30px)", duration: 18 * q, ease: "power2.inOut" }, G(37.0));
+      tl.to("#f07-dirB", { scale: 1.03, duration: 2.6, ease: "none", transformOrigin: "1390px 540px" }, G(37.3));
+      /* saída: chicote para a esquerda (40,00) */
+      tl.to("#f07-tudo", { x: -2700, scaleX: 1.08, filter: "blur(22px)", duration: 7 * q, ease: "power4.in" }, G(40.0) - 7 * q);
+      tl.to({}, { duration: D }, 0);
+      window.__timelines["f07-relacao"] = tl;
+    })();
+  </script>
+</template>
+</body></html>

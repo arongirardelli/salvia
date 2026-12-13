@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>06 · App do paciente</title></head>
+<body>
+<template>
+  <link rel="stylesheet" href="assets/salvia.css">
+  <style>
+    #root, #root * { box-sizing: border-box; }
+    #root { position: absolute; inset: 0; overflow: hidden; -webkit-font-smoothing: antialiased; }
+    .f06-chip { left: 735px; top: 46px; }
+    .f06-titulo { position: absolute; left: 0; top: 168px; width: 1920px; text-align: center; font-size: 84px; color: #eef3ec; white-space: nowrap; }
+    .f06-titulo em { color: var(--gold-2); }
+    .f06-row { position: absolute; inset: 0; }
+    .f06-ph { position: absolute; top: 140px; width: 390px; height: 800px; border-radius: 52px;
+      box-shadow: 0 0 0 2px rgba(207,168,101,.35), 0 50px 90px -20px rgba(0,0,0,.7); }
+    .f06-ph img { display: block; width: 100%; height: 100%; }
+    .f06-lbls { position: absolute; left: 0; top: 968px; width: 1920px; height: 40px; }
+    .f06-lbl { position: absolute; left: 0; top: 0; width: 1920px; text-align: center; color: var(--gold-2); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="f06-app" data-width="1920" data-height="1080">
+    <div class="s-chip escuro f06-chip" id="f06-chip"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>App do paciente</div>
+    <div class="f06-titulo s-titulo" id="f06-titulo">O paciente leva <em>você</em> no bolso.</div>
+    <div class="f06-row" id="f06-row">
+      <div class="f06-ph" id="f06-p0" style="left:-115px"><img src="assets/img/phone-hoje.png" alt=""></div>
+      <div class="f06-ph" id="f06-p1" style="left:325px"><img src="assets/img/phone-receitas.png" alt=""></div>
+      <div class="f06-ph" id="f06-p3" style="left:1205px"><img src="assets/img/phone-evolucao.png" alt=""></div>
+      <div class="f06-ph" id="f06-p4" style="left:1645px"><img src="assets/img/phone-nutri.png" alt=""></div>
+      <div class="f06-ph" id="f06-p2" style="left:765px"><img src="assets/img/phone-compras.png" alt=""></div>
+    </div>
+    <div class="f06-lbls">
+      <div class="f06-lbl s-rotulo" id="f06-l2">Lista de compras da semana</div>
+      <div class="f06-lbl s-rotulo" id="f06-l3">Evolução do peso e fotos</div>
+      <div class="f06-lbl s-rotulo" id="f06-l4">Conversa direta com o nutri</div>
+      <div class="f06-lbl s-rotulo" id="f06-l5">Plano do dia · receitas · compras · evolução · conversa</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var q = 1 / 30, D = 6.1, S = 26, P = 440;
+      var G = function (t) { return +(t - S).toFixed(4); };
+      var tl = gsap.timeline({ paused: true });
+      var lados = ["#f06-p0", "#f06-p1", "#f06-p3", "#f06-p4"];
+      gsap.set("#f06-chip", { clipPath: "inset(0px 330px 0px 0px round 999px)", opacity: 0 });
+      gsap.set("#f06-titulo", { opacity: 0, y: 40, filter: "blur(12px)" });
+      gsap.set(lados, { opacity: 0, scale: .5, y: 80 });
+
+      /* o celular que veio do capítulo anterior recua e os outros abrem em volta */
+      tl.to("#f06-p2", { scale: .8, y: 60, duration: 14 * q, ease: "expo.out" }, 0);
+      lados.forEach(function (p, i) {
+        tl.to(p, { opacity: .45, scale: .66, y: 60, duration: 14 * q, ease: "expo.out" }, 3 * q + i * q);
+      });
+      tl.set("#f06-chip", { opacity: 1 }, G(26.25));
+      tl.to("#f06-chip", { clipPath: "inset(0px 0px 0px 0px round 999px)", duration: 9 * q, ease: "power3.out" }, G(26.25));
+      tl.set("#f06-chip", { className: "s-chip escuro f06-chip on" }, G(26.75));
+      tl.to("#f06-titulo", { opacity: 1, y: 0, filter: "blur(0px)", duration: 14 * q, ease: "expo.out" }, G(26.5));
+      tl.to("#f06-l2", { opacity: 1, duration: 6 * q }, G(26.6));
+      /* passos do carrossel no tempo: 27,5 → Evolução; 28,5 → Nutri */
+      function passo(t, de, para, lblDe, lblPara, n) {
+        tl.to("#f06-row", { x: -n * P, duration: 9 * q, ease: "power3.inOut" }, G(t) - 4 * q);
+        tl.to(de, { scale: .66, opacity: .45, duration: 9 * q, ease: "power3.inOut" }, G(t) - 4 * q);
+        tl.to(para, { scale: .8, opacity: 1, duration: 9 * q, ease: "power3.inOut" }, G(t) - 4 * q);
+        tl.to(lblDe, { opacity: 0, duration: 3 * q }, G(t) - 4 * q);
+        tl.to(lblPara, { opacity: 1, duration: 5 * q }, G(t));
+      }
+      passo(27.5, "#f06-p2", "#f06-p3", "#f06-l2", "#f06-l3", 1);
+      passo(28.5, "#f06-p3", "#f06-p4", "#f06-l3", "#f06-l4", 2);
+      /* 29,5: recuo, os cinco lado a lado */
+      tl.to("#f06-row", { x: 0, duration: 14 * q, ease: "power3.inOut" }, G(29.5) - 5 * q);
+      [["#f06-p0", -2], ["#f06-p1", -1], ["#f06-p2", 0], ["#f06-p3", 1], ["#f06-p4", 2]].forEach(function (p) {
+        tl.to(p[0], { x: p[1] * -80, scale: .66, opacity: 1, duration: 14 * q, ease: "power3.inOut" }, G(29.5) - 5 * q);
+      });
+      tl.to("#f06-l4", { opacity: 0, duration: 3 * q }, G(29.5) - 5 * q);
+      tl.to("#f06-l5", { opacity: 1, duration: 8 * q }, G(29.6));
+      tl.to("#f06-row", { scale: 1.03, duration: 1.6, ease: "none", transformOrigin: "960px 540px" }, G(30.0));
+      /* mergulho na conversa (sai em 32,00) */
+      tl.to(["#f06-p0", "#f06-p1", "#f06-p2", "#f06-p3"], { opacity: 0, y: 140, filter: "blur(8px)", duration: 8 * q, ease: "power3.in" }, G(32.0) - 12 * q);
+      tl.to(["#f06-chip", "#f06-titulo", "#f06-l5"], { opacity: 0, y: -40, duration: 8 * q, ease: "power3.in" }, G(32.0) - 12 * q);
+      tl.to("#f06-p4", { x: -880, scale: 2.4, duration: 12 * q, ease: "power3.in" }, G(32.0) - 12 * q);
+      tl.to("#f06-p4", { opacity: 0, filter: "blur(16px)", duration: 3 * q, ease: "none" }, G(32.0) - 3 * q);
+      tl.to({}, { duration: D }, 0);
+      window.__timelines["f06-app"] = tl;
+    })();
+  </script>
+</template>
+</body></html>

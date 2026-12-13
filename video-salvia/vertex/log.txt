@@ -1,0 +1,7 @@
+bg-escuro.png gemini-3-pro-image
+bg-claro.png gemini-3-pro-image
+r10.png gemini-3-pro-image
+r12.png gemini-3-pro-image
+r8.png gemini-3-pro-image
+r3.png gemini-3-pro-image
+mercado.png gemini-3-pro-image
